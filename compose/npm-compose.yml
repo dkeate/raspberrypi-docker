@@ -10,9 +10,9 @@ services:
       - 443:443
       - 81:81
     volumes:
-      - /mnt/ssd2/docker_data/npm:/data
-      - /mnt/ssd2/docker_data/npm:/etc/letsencrypt
-      - /mnt/ssd2/docker_data/npm:/snippets
+      - /home/pi/docker_data/npm:/data
+      - /home/pi/docker_data/npm:/etc/letsencrypt
+      - /home/pi/docker_data/npm:/snippets
     depends_on:
       - db
     networks:
@@ -22,7 +22,7 @@ services:
   db:
     image: jc21/mariadb-aria:latest
     volumes:
-      - /mnt/ssd2/docker_data/npm:/var/lib/mysql
+      - /home/pi/docker_data/npm:/var/lib/mysql
     networks:
       - npm-net
     restart: unless-stopped
