@@ -1,0 +1,19 @@
+services:
+  app:
+    image: flcontainers/guacamole:latest
+    environment:
+      - TZ=Asia/Seoul
+      - PUID=1000
+      - PGID=1000
+    ports:
+      - 8080:8080
+    volumes:
+      - /mnt/ssd2/docker_data/guacamole/config:/config
+      - /etc/localtime:/etc/localtime:ro
+    networks:
+      - npm-net
+    restart: unless-stopped
+
+networks:
+  npm-net:
+    external: true

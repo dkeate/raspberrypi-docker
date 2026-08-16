@@ -1,0 +1,5 @@
+services:
+  app:
+    image: 'honeygain/honeygain:latest'
+    command: '-tou-accept -email XXXXXXX@gmail.com -pass XXXXXXXXXXXXXXXXXXXX -device pi5'
+    restart: unless-stopped

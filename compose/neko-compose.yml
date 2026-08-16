@@ -1,0 +1,21 @@
+services:
+  app:
+    image: ghcr.io/m1k1o/neko/firefox:latest
+    environment:
+      NEKO_WEBRTC_EPR: "52000"
+      NEKO_WEBRTC_NAT1TO1: "xxx.xxx.xxx.xxx"
+      NEKO_MEMBER_MULTIUSER_USER_PASSWORD: "XXXXXXXXXXXX"
+      NEKO_MEMBER_MULTIUSER_ADMIN_PASSWORD: "XXXXXXXXXXXX"
+      NEKO_WEBRTC_UDPMUX: 52000
+    ports:
+      - "8888:8080"
+      - "52000:52000/udp"
+    volumes:
+      - "/mnt/ssd2/docker_data/neko/profile:/home/neko/.mozilla/firefox/profile.default"
+    networks:
+      - npm-net
+    restart: unless-stopped
+
+networks:
+  npm-net:
+    external: true

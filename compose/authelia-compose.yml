@@ -1,0 +1,16 @@
+services:
+  app:
+    image: authelia/authelia:latest
+    environment:
+      - TZ=Asia/Seoul
+      - PUID=1000
+      - PGID=1000
+    volumes:
+      - /mnt/ssd2/docker_data/authelia/config:/config
+    networks:
+      - npm-net
+    restart: unless-stopped
+
+networks:
+  npm-net:
+    external: true

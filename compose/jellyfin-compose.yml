@@ -1,0 +1,20 @@
+services:
+  app:
+    image: linuxserver/jellyfin:latest
+    environment:
+      - TZ=Asia/Seoul
+      - PUID=1000
+      - PGID=1000
+    volumes:
+      - /mnt/ssd2/docker_data/jellyfin/config:/config
+      - /mnt/usb7/media/movies:/data/media/movies:ro
+      - /mnt/usb7/media/tv:/data/media/tv:ro
+      #- /mnt/usb7/media/music:/data/media/music:ro
+      - /mnt/usb7/media/commercials:/data/media/commercials:ro
+    networks:
+      - npm-net
+    restart: unless-stopped
+
+networks:
+  npm-net:
+    external: true
