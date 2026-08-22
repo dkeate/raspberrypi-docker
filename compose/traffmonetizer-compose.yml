@@ -1,5 +1,0 @@
-services:
-  app:
-    image: 'traffmonetizer/cli_v2:arm64v8'
-    command: 'start accept --token XXXXXXXXXXXXXXXXXXXXXXXXXX'
-    restart: unless-stopped
