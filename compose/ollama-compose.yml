@@ -19,7 +19,7 @@ services:
     memswap_limit: 12g
 
   ui:
-    image: ghcr.io/open-webui/open-webui:slim
+    image: ghcr.io/open-webui/open-webui:latest
     environment:
       - OLLAMA_BASE_URL=http://app:11434
       - WEBUI_SECRET_KEY=
